@@ -1,0 +1,23 @@
+# Data and generated artifacts are not part of the code release.
+data/PIPA/
+data/PISC/
+*.jsonl
+*.pkl
+*.npy
+*.npz
+*.pt
+*.pth
+*.zip
+*.rar
+
+# Caches and outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+results/
+code/outputs/
+
+# Secrets
+.env
+API.json
+*.key

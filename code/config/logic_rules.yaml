@@ -1,0 +1,183 @@
+meta:
+  source: train albums only (config/splits.json)
+  n_train_albums: 232
+  n_triangles_train: 1213
+  min_support: 20
+  min_confidence: 0.5
+transitivity_rules:
+- body:
+  - colleagues
+  - colleagues
+  head: colleagues
+  support: 1005
+  confidence: 0.9079
+  lift: 2.514
+- body:
+  - friends
+  - friends
+  head: friends
+  support: 465
+  confidence: 0.8659
+  lift: 4.426
+- body:
+  - sport team members
+  - sport team members
+  head: sport team members
+  support: 438
+  confidence: 0.8555
+  lift: 4.724
+- body:
+  - band members
+  - band members
+  head: band members
+  support: 156
+  confidence: 1.0
+  lift: 22.463
+- body:
+  - sport team members
+  - colleagues
+  head: colleagues
+  support: 39
+  confidence: 0.619
+  lift: 1.714
+- body:
+  - colleagues
+  - sport team members
+  head: colleagues
+  support: 39
+  confidence: 0.629
+  lift: 1.742
+- body:
+  - siblings
+  - siblings
+  head: siblings
+  support: 39
+  confidence: 0.9286
+  lift: 32.807
+- body:
+  - sport team members
+  - classmates
+  head: sport team members
+  support: 37
+  confidence: 0.925
+  lift: 5.108
+- body:
+  - classmates
+  - sport team members
+  head: sport team members
+  support: 37
+  confidence: 0.9024
+  lift: 4.983
+- body:
+  - colleagues
+  - friends
+  head: friends
+  support: 34
+  confidence: 0.5075
+  lift: 2.594
+- body:
+  - friends
+  - colleagues
+  head: friends
+  support: 34
+  confidence: 0.5397
+  lift: 2.758
+- body:
+  - classmates
+  - classmates
+  head: classmates
+  support: 33
+  confidence: 0.825
+  lift: 30.022
+- body:
+  - siblings
+  - father-child
+  head: father-child
+  support: 22
+  confidence: 1.0
+  lift: 28.654
+- body:
+  - father-child
+  - father-child
+  head: siblings
+  support: 22
+  confidence: 0.6286
+  lift: 22.207
+- body:
+  - father-child
+  - siblings
+  head: father-child
+  support: 22
+  confidence: 0.9565
+  lift: 27.408
+- body:
+  - friends
+  - lovers/spouses
+  head: friends
+  support: 21
+  confidence: 0.8077
+  lift: 4.128
+- body:
+  - lovers/spouses
+  - friends
+  head: friends
+  support: 21
+  confidence: 0.8077
+  lift: 4.128
+cardinality_rules:
+- relation: lovers/spouses
+  constraint: max_degree=1
+  violation_rate: 0.1163
+  degree_dist:
+    1: 76
+    2: 10
+- relation: team relations (band/dance/sport)
+  constraint: component_size>=3
+  satisfaction_rate: 0.6087
+  n_components: 23
+negative_rules:
+- pattern:
+  - colleagues
+  - colleagues
+  - sport team members
+  support: 39
+  body_total: 1107
+  confidence: 0.0352
+  lift: 0.195
+  usage: flag_only
+- pattern:
+  - friends
+  - friends
+  - colleagues
+  support: 34
+  body_total: 537
+  confidence: 0.0633
+  lift: 0.175
+  usage: flag_only
+- pattern:
+  - colleagues
+  - colleagues
+  - friends
+  support: 25
+  body_total: 1107
+  confidence: 0.0226
+  lift: 0.115
+  usage: flag_only
+- pattern:
+  - sport team members
+  - sport team members
+  - colleagues
+  support: 20
+  body_total: 512
+  confidence: 0.0391
+  lift: 0.108
+  usage: flag_only
+- pattern:
+  - colleagues
+  - colleagues
+  - leader-subordinate
+  support: 11
+  body_total: 1107
+  confidence: 0.0099
+  lift: 0.593
+  usage: flag_only
